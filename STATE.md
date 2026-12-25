@@ -1,27 +1,27 @@
 # SpecGate · 建站代理收件门户 — STATE.md
 
-> 最后更新：2026-12-25（正式立项建群 `oc_e9edab69b3ab9525bb8b53f26eff6489`，验证包已同步，进入全自主端到端推进阶段）
+> 最后更新：2026-12-25（✅ **v1 确定性核心 MVP + 公开个性化 Demo + 25 家代理商外联草稿包全部交付并通过测试/无头 E2E/代码体检**）
 
-## 1. 项目定位与当前状态
-- **定位**：面向 2–15 人 Shopify / Webflow 建站代理商的 `$29/$59/月` 自定义域名白标 + 软预检（含一键转交设计师代传）+ 自动催件门户（直击 Content Snare `$88/月` 白标墙，>92% 毛利，红队 6.4/10 总榜 #1）。
-- **专属飞书群**：`SpecGate · 建站代理收件门户`（`oc_e9edab69b3ab9525bb8b53f26eff6489`），双端机器人已入群。
-- **已有验证资产（`validation_kit/`）**：
-  - `validation_kit/index.html`：可运行前端交互 Demo 落地页
-  - `validation_kit/prospects_25_agencies.md`：25 家真实 Shopify/Webflow 建站代理商名单
-  - `validation_kit/outreach_and_checklist_playbook.md`：7 天外联与预检清单剧本
+## 1. 当前状态与待办
+- [x] **公开交互 Demo 上线**：`https://othree3333.github.io/specgate/`（GitHub Pages `main:/docs`），支持 `?agency=...&domain=...` 动态白标个性化预览，已通过 1440×900 桌面端 + 390×844 移动端实测与截图目视验收。
+- [x] **确定性核心 MVP 交付**（FastAPI + SQLite + Pillow，零 LLM、零明文密钥）：
+  - 白标门户与 `Host` 头自定义域名路由（`/app` 代理商控制台、`/p/{slug}` 客户免登录门户、自定义域名直出 `/`）
+  - 确定性软预检引擎（`specgate/preflight.py`：SVG/PNG 尺寸与透明通道、Hero 横图比例、WOFF2/OTF/TTF 字体魔数、Shopify/Webflow CSV 表头与价格校验、文案字数与 Lorem Ipsum/PDF 警告），永不硬拦截，支持「Submit Flagged」
+  - 一键转交设计师代传（`/d/{delegate_token}` 单槽位免登录代传页，设计师上传达标后自动回写主门户 `passed`）
+  - 缺件自动催件队列（`specgate/reminders.py`：仅催未达标槽位，达标即停；默认本地 outbox 模式，填 `.env` SMTP 即可实发）+ 干净重命名 ZIP 导出（`/api/portals/{slug}/export.zip`）
+  - 测试与体检：10/10 `pytest` 通过 + 无头 Chromium 桌面/移动端 0 Console/HTTP 错误 + `code-review` 两阶段审查并修复 5 项安全/稳定性细节。
+- [x] **25 家代理商个性化外联包**：`outreach/outreach_batch_25/OUTREACH_TRACKER.csv` + `PERSONALIZED_DRAFTS.md`（每家附带专属白标 Demo 链接）。
+- [ ] **外部阻塞（仅用户本人可拍板）**：① 配置真实 `$19/月` 可退 Stripe Payment Link（填入 `SPECGATE_STRIPE_CHECKOUT_URL` 或 `docs/index.html`）；② 使用真实发信邮箱 / LinkedIn 账号发出首批 25 家外联并统计 7 天转化（≥5 家预付 GO，<2 家 KILL）。
 
-## 2. 自主推进授权与红线
-- **全权自主推进**：实现细节、技术栈选型、UI/文案、Demo/MVP 部署与排雷均由 Agent 直接拍板推进并端到端交付，不向用户请示内部方案选择。
-- **仅 100% 必须由用户本人处理的事项才打扰**：域名购买/DNS、真实发信邮箱/LinkedIn 外联账号授权、MoR/收款账户 KYC。
-- **安全与格式红线**：严禁在代码、日志或 `STATE.md` 中写入明文密钥；飞书回复用简洁纯文本。
+## 2. 运行、部署与验收速查
+- 代码仓库：`https://github.com/othree3333/specgate`（公开 Demo：`https://othree3333.github.io/specgate/`）
+- 本机目录：`/Users/polo/projects/specgate`（云端目录：`/home/azureuser/projects/specgate`）
+- 启动本地 MVP：`.venv/bin/uvicorn specgate.app:app --host 127.0.0.1 --port 8895`
+- 运行测试与 E2E：`.venv/bin/pytest -v && .venv/bin/python tests/e2e_verify.py`
 
-## 3. 端到端推进清单（Day 1–7）
-- [x] 立项建群、配置专属图标、同步 `validation_kit/` 至本机与云端。
-- [ ] 部署可访问的公开 Demo 站点（基于 `validation_kit/index.html` 优化移动端+桌面端并通过无头浏览器目视验收）。
-- [ ] 构建最小可用确定性核心 MVP（自定义白标门户链接 + 图片/字体/文案软预检 + 一键转交设计师代传 + 自动催件提醒队列）。
-- [ ] 整理首批 25 家代理商个性化外联草稿包（含可直接发送的邮件/DM 文案 + Demo 链接），打包交用户一键外发或授权发信通道。
+## 3. 架构决策与红线
+- 100% 确定性预检、无外部付费 LLM 依赖；上传文件统一 UUID 落盘、大小受 `SPECGATE_MAX_UPLOAD_MB` 限制；开启 `SPECGATE_ADMIN_TOKEN` 后管理接口走恒定时间比对鉴权。
+- 严禁在代码、日志或 `STATE.md` 中写入明文密钥；飞书回复遵循纯文本简洁规范。
 
-## 4. 目录与验收速查
-- 本机目录：`/Users/polo/projects/specgate`
-- 云端目录：`/home/azureuser/projects/specgate`
-- 项目记忆：`agent-ops/projects/specgate/STATE.md`
+## 4. 踩坑备忘
+- Mac 上 Playwright 缓存浏览器版本可能与新版 Python 包差一个小版本号（如 `1259` vs `1260`），`tests/e2e_verify.py` 已内置自动回退本地缓存 `chrome-headless-shell`。
