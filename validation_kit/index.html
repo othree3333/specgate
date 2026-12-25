@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecGate — Client Asset Collection & Soft Pre-Flight for Shopify & Webflow Agencies</title>
+  <meta name="description" content="Stop chasing blurry logos and broken Shopify CSVs. White-label client asset portal with soft pre-flight checks, one-click designer handoff links, and automatic missing-item reminders. $29/mo (Early Bird $19/mo)." />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --ink: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --shadow-lg: 0 24px 48px -18px rgba(15, 23, 42, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    code, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+    }
+    .btn-dark:hover { background: #1e293b; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover { background: var(--bg-subtle); border-color: #94a3b8; }
+    .btn-amber {
+      background: var(--amber);
+      color: #fff;
+    }
+    .btn-amber:hover { background: #b45309; }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .btn-emerald:hover { background: #047857; }
+    .btn-lg {
+      padding: 13px 24px;
+      font-size: 15px;
+      border-radius: 10px;
+    }
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+      background: radial-gradient(900px 420px at 50% -80px, #eef2ff 0%, rgba(255, 255, 255, 0) 70%);
+    }
+    .hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #c7d2fe;
+      margin-bottom: 22px;
+    }
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--ink-secondary);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .hero-trust {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Section */
+    section { padding: 64px 0; }
+    .section-subtle { background: var(--bg-subtle); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-head {
+      max-width: 680px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: clamp(26px, 3.5vw, 38px);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--ink-secondary);
+      font-size: 16px;
+    }
+
+    /* Interactive Demo Card */
+    .demo-shell {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+    .demo-topbar {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .demo-dots {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ef4444; }
+    .dot-y { background: #f59e0b; }
+    .dot-g { background: #10b981; }
+    .demo-url {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+    .mode-btn.active {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .demo-body {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 490px;
+    }
+    .demo-sidebar {
+      background: var(--bg-subtle);
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .demo-sidebar-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .checklist-item {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .checklist-item:hover { border-color: #94a3b8; }
+    .checklist-item.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .ci-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .ci-title { font-size: 14px; font-weight: 700; }
+    .ci-meta { font-size: 12px; color: var(--ink-muted); }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-pending { background: var(--bg-muted); color: var(--ink-secondary); }
+    .badge-pass { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+    .badge-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge-delegated { background: var(--accent-soft); color: var(--accent); border: 1px solid #c7d2fe; }
+
+    .demo-main {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .slot-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .slot-header h3 { font-size: 19px; letter-spacing: -0.02em; }
+    .slot-spec-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .spec-tag {
+      font-size: 12px;
+      background: var(--bg-muted);
+      color: var(--ink-secondary);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--bg-subtle);
+      padding: 32px 20px;
+      text-align: center;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .dropzone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .dropzone-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 12px;
+      font-size: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .dropzone h4 { font-size: 15px; margin-bottom: 4px; }
+    .dropzone p { font-size: 13px; color: var(--ink-muted); }
+
+    .sample-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .sample-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      transition: all 0.12s ease;
+    }
+    .sample-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Result Panel */
+    .result-card {
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      animation: fadeIn 0.2s ease;
+    }
+    .result-card.show { display: flex; }
+    .result-card.pass {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+    }
+    .result-card.warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+    }
+    .result-card.hard-block {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .result-title { font-size: 15px; font-weight: 700; }
+    .result-file { font-size: 12px; color: var(--ink-secondary); margin-top: 2px; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+    }
+    .metric-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .metric-label { font-size: 11px; color: var(--ink-muted); font-weight: 600; text-transform: uppercase; }
+    .metric-val { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .metric-val.ok { color: var(--emerald); }
+    .metric-val.bad { color: var(--amber); }
+
+    .issue-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .issue-list li {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .issue-list strong { display: block; margin-bottom: 2px; }
+
+    .rename-preview {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rename-preview span { color: #34d399; font-weight: 600; }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .delegate-box {
+      display: none;
+      background: #fff;
+      border: 1px solid #c7d2fe;
+      border-radius: 10px;
+      padding: 14px;
+      gap: 10px;
+      flex-direction: column;
+    }
+    .delegate-box.show { display: flex; }
+    .delegate-link-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .delegate-input {
+      flex: 1;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      font-size: 12px;
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    /* Why Soft Pre-Flight Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .card h3 { font-size: 17px; margin-bottom: 8px; letter-spacing: -0.015em; }
+    .card p { font-size: 14px; color: var(--ink-secondary); }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 15px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--bg-subtle);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    tr:last-child td { border-bottom: none; }
+    .col-highlight {
+      background: #f5f3ff;
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+    th.col-highlight {
+      background: var(--accent);
+      color: #fff;
+      border-top: 2px solid var(--accent);
+    }
+    .check { color: var(--emerald); font-weight: 700; }
+    .cross { color: #94a3b8; }
+    .partial { color: var(--amber); font-weight: 600; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .price-card.featured {
+      border: 2px solid var(--accent);
+      box-shadow: var(--shadow-md);
+      position: relative;
+    }
+    .ribbon {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+    .price-num {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 10px 0 6px;
+    }
+    .price-num span { font-size: 15px; font-weight: 500; color: var(--ink-muted); }
+    .strike { text-decoration: line-through; color: var(--ink-muted); font-size: 20px; font-weight: 600; margin-right: 6px; }
+    .feat-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      margin-top: 14px;
+    }
+    .feat-list li::before {
+      content: "✓";
+      color: var(--emerald);
+      font-weight: 800;
+      margin-right: 8px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 460px;
+      width: 100%;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: none;
+      background: var(--bg-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      color: var(--ink-secondary);
+    }
+    .form-group { margin-top: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .demo-body { grid-template-columns: 1fr; }
+      .demo-sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">SG</span>
+        <span>SpecGate</span>
+      </a>
+      <div class="nav-links">
+        <a href="#demo">Live Pre-Flight Demo</a>
+        <a href="#why-soft">Why Soft Pre-Flight</a>
+        <a href="#compare">Compare</a>
+        <a href="#pricing">Pricing</a>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <a href="#demo" class="btn btn-secondary btn-sm">Try Demo</a>
+        <button class="btn btn-primary btn-sm" onclick="openReserveModal('Starter Early Bird ($19/mo)')">Lock $19/mo</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        Built exclusively for 2–15 person Shopify &amp; Webflow agencies
+      </div>
+      <h1>Collect client assets on time — without blurry logos or broken Shopify CSVs.</h1>
+      <p class="hero-sub">
+        A white-label, no-login asset portal with <strong>Soft Pre-Flight checks</strong>, automatic missing-item reminders, and <strong>one-click designer handoff links</strong> — starting at $29/mo instead of Content Snare's $88/mo white-label tier.
+      </p>
+      <div class="hero-ctas">
+        <a href="#demo" class="btn btn-dark btn-lg">Test Live Soft Pre-Flight Demo ↓</a>
+        <button class="btn btn-primary btn-lg" onclick="openReserveModal('Starter Early Bird ($19/mo)')">Lock $19/mo Early Bird (10 Spots)</button>
+      </div>
+      <div class="hero-trust">
+        <span>✓ Custom domain at $29/mo</span>
+        <span>✓ No client logins</span>
+        <span>✓ Auto-renames to Google Drive (<code class="mono">drive.file</code> only)</span>
+        <span>✓ Images, Logos, PDFs &amp; CSVs up to 500MB</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Soft Pre-Flight Demo -->
+  <section id="demo" style="padding-top: 12px;">
+    <div class="container">
+      <div class="demo-shell">
+        <div class="demo-topbar">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div class="demo-dots">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <div class="demo-url mono">assets.youragency.com/acme-shopify-launch</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span style="font-size:12px; color:#94a3b8;">Pre-Flight Policy:</span>
+            <div class="mode-switch">
+              <button class="mode-btn active" id="modeSoftBtn" onclick="setMode('soft')">Soft Warning (Default)</button>
+              <button class="mode-btn" id="modeStrictBtn" onclick="setMode('strict')">Strict Block</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="demo-body">
+          <!-- Left Checklist -->
+          <aside class="demo-sidebar">
+            <div class="demo-sidebar-title">Client Onboarding Checklist</div>
+
+            <div class="checklist-item active" id="slot-hero" onclick="selectSlot('hero')">
+              <div class="ci-head">
+                <span class="ci-title">1. Homepage Hero Banner</span>
+                <span class="badge badge-pending" id="badge-hero">Waiting</span>
+              </div>
+              <div class="ci-meta">Image · ≥ 1600px wide · 16:9 or 3:2 · ≤ 10MB</div>
+            </div>
+
+            <div class="checklist-item" id="slot-csv" onclick="selectSlot('csv')">
+              <div class="ci-head">
+                <span class="ci-title">2. Shopify Product CSV</span>
+                <span class="badge badge-pending" id="badge-csv">Waiting</span>
+              </div>
+              <div class="ci-meta">CSV · Must include Handle, Title, Variant Price</div>
+            </div>
+
+            <div class="checklist-item" id="slot-logo" onclick="selectSlot('logo')">
+              <div class="ci-head">
+                <span class="ci-title">3. Brand Logo Pack</span>
+                <span class="badge badge-pass" id="badge-logo">Approved</span>
+              </div>
+              <div class="ci-meta">SVG or Transparent PNG · ≥ 800px wide</div>
+            </div>
+
+            <div style="margin-top:auto; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--ink-muted);">
+              <strong style="color:var(--ink); display:block; margin-bottom:4px;">Auto-Nudge Schedule</strong>
+              Missing items only → Day 2, Day 5, Day 8 via <code class="mono">hello@youragency.com</code>. Stops automatically once uploaded.
+            </div>
+          </aside>
+
+          <!-- Right Interactive Dropzone -->
+          <main class="demo-main">
+            <div class="slot-header">
+              <div>
+                <h3 id="slotTitle">1. Homepage Hero Banner</h3>
+                <div class="slot-spec-tags" id="slotTags">
+                  <span class="spec-tag">Min Width: 1600px</span>
+                  <span class="spec-tag">Landscape (1.3:1 – 2.2:1)</span>
+                  <span class="spec-tag">Max Size: 10 MB</span>
+                  <span class="spec-tag">JPG / PNG / WebP</span>
+                </div>
+              </div>
+              <span class="badge badge-pending" id="activeStatusBadge">Client View · No Login Required</span>
+            </div>
+
+            <!-- Real File Dropzone -->
+            <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+              <input type="file" id="fileInput" style="display:none;" accept="image/*,.csv,text/csv" />
+              <div class="dropzone-icon">⬆</div>
+              <h4 id="dropTitle">Drop any local image or CSV here to run real browser pre-flight</h4>
+              <p id="dropDesc">100% client-side inspection — your file never leaves your browser in this demo.</p>
+            </div>
+
+            <!-- One-click Sample Buttons -->
+            <div class="sample-bar">
+              <span>No file handy? Simulate:</span>
+              <button class="sample-btn" onclick="runSample('lowres_img')">Low-Res Screenshot (640×480)</button>
+              <button class="sample-btn" onclick="runSample('good_img')">Retina Hero (2400×1500)</button>
+              <button class="sample-btn" onclick="runSample('bad_csv')">Broken Shopify CSV</button>
+              <button class="sample-btn" onclick="runSample('good_csv')">Valid Shopify CSV</button>
+            </div>
+
+            <!-- Dynamic Pre-Flight Result -->
+            <div class="result-card" id="resultCard">
+              <div class="result-head">
+                <div>
+                  <div class="result-title" id="resultTitle"></div>
+                  <div class="result-file mono" id="resultFile"></div>
+                </div>
+                <span class="badge" id="resultBadge"></span>
+              </div>
+
+              <div class="metrics-grid" id="metricsGrid"></div>
+
+              <ul class="issue-list" id="issueList"></ul>
+
+              <div class="rename-preview" id="renamePreview">
+                <div>Auto-renamed in Google Drive (<code class="mono">drive.file</code>):</div>
+                <span class="mono" id="renameValue"></span>
+              </div>
+
+              <div class="action-row" id="actionRow"></div>
+
+              <!-- One-click Designer Delegate Box -->
+              <div class="delegate-box" id="delegateBox">
+                <div style="font-size:13px; font-weight:700; color:var(--ink);">
+                  No-Login Handoff Link for Client's Designer or Supplier
+                </div>
+                <div style="font-size:12px; color:var(--ink-secondary);">
+                  Send this single-slot link so your designer can drop the original file directly into this checklist item — no account needed.
+                </div>
+                <div class="delegate-link-row">
+                  <input type="text" class="delegate-input mono" id="delegateLinkInput" readonly />
+                  <button class="btn btn-primary btn-sm" id="copyDelegateBtn" onclick="copyDelegateLink()">Copy Link</button>
+                </div>
+                <div style="font-size:12px; color:var(--ink-muted);" id="delegateCopyNote">
+                  Pre-filled message ready for Slack, email, or WhatsApp.
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Soft Pre-Flight -->
+  <section id="why-soft" class="section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Built from Real Agency Friction</div>
+        <h2>Why Hard-Blocking Clients Backfires (And How Soft Pre-Flight Fixes It)</h2>
+        <p class="section-sub">
+          Non-technical store owners don't upload 640×480 screenshots out of laziness — they simply don't have the source file. Hard-blocking them sends them straight back to email &amp; WhatsApp.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">1</div>
+          <h3>Plain-English Soft Warnings</h3>
+          <p>
+            Instead of a dead-end red error wall, SpecGate explains what's wrong in human terms ("This banner is 640px wide and will look blurry on Retina screens") and lets the client either replace it or submit anyway with an automatic <code class="mono">Needs Review</code> flag.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">2</div>
+          <h3>1-Click Designer / Supplier Handoff</h3>
+          <p>
+            When a client hits a spec warning, one button generates a no-login upload link for just that slot. They paste it to their brand designer or product supplier, who drops the real SVG or clean Shopify CSV straight into your portal.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-icon">3</div>
+          <h3>Clean Google Drive Sync (<code class="mono">drive.file</code>)</h3>
+          <p>
+            Every approved asset is automatically renamed (<code class="mono">01_Hero-Banner_2400x1500.jpg</code>) and filed into your project folder using Google's minimal non-sensitive <code class="mono">drive.file</code> scope — no invasive full-Drive permissions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transparent Competitor Comparison -->
+  <section id="compare">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Honest Comparison</div>
+        <h2>How SpecGate Compares to Content Snare &amp; FileDrop</h2>
+        <p class="section-sub">
+          We checked every $0–$88/mo competitor so you don't have to. No inflated feature claims, no bloated 10GB video hosting you'll never use.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Capability</th>
+              <th class="col-highlight" style="width:24%;">SpecGate<br /><span style="font-weight:500; font-size:12px; opacity:0.9;">$29/mo ($19 Early Bird)</span></th>
+              <th style="width:18%;">Content Snare<br /><span style="font-weight:500; font-size:12px; color:var(--ink-muted);">$43–$88/mo</span></th>
+              <th style="width:18%;">FileDrop<br /><span style="font-weight:500; font-size:12px; color:var(--ink-muted);">$19/mo Business</span></th>
+              <th style="width:16%;">Drive / Tally<br /><span style="font-weight:500; font-size:12px; color:var(--ink-muted);">$0–$29/mo</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Custom Domain White-Label</strong></td>
+              <td class="col-highlight"><span class="check">✓ Included at $29/mo</span><br /><span style="font-size:12px; color:var(--ink-muted);">Early Bird: $19/mo</span></td>
+              <td><span class="partial">Only on $88+/mo</span><br /><span style="font-size:12px; color:var(--ink-muted);">Plus tier required</span></td>
+              <td><span class="partial">Only on $49/mo</span><br /><span style="font-size:12px; color:var(--ink-muted);">Teams tier</span></td>
+              <td><span class="cross">✗ No</span></td>
+            </tr>
+            <tr>
+              <td><strong>Multi-Week Checklist State Machine</strong></td>
+              <td class="col-highlight"><span class="check">✓ Per-item status</span><br /><span style="font-size:12px; color:var(--ink-muted);">Waiting / Flagged / Approved</span></td>
+              <td><span class="check">✓ Full forms &amp; approvals</span></td>
+              <td><span class="cross">✗ Basic upload forms</span></td>
+              <td><span class="cross">✗ One-way dump</span></td>
+            </tr>
+            <tr>
+              <td><strong>Missing-Item Auto Reminders</strong></td>
+              <td class="col-highlight"><span class="check">✓ Smart missing-only</span><br /><span style="font-size:12px; color:var(--ink-muted);">Stops when slot filled</span></td>
+              <td><span class="check">✓ Automated</span></td>
+              <td><span class="check">✓ Email reminders</span></td>
+              <td><span class="cross">✗ Manual chasing</span></td>
+            </tr>
+            <tr>
+              <td><strong>Soft Pre-Flight (Image px + Shopify CSV)</strong></td>
+              <td class="col-highlight"><span class="check">✓ Built-in &amp; Soft Default</span><br /><span style="font-size:12px; color:var(--ink-muted);">Submit-flagged or replace</span></td>
+              <td><span class="cross">✗ File type/size only</span></td>
+              <td><span class="cross">✗ No spec pre-flight</span></td>
+              <td><span class="cross">✗ None</span></td>
+            </tr>
+            <tr>
+              <td><strong>1-Click Designer Delegate Link</strong></td>
+              <td class="col-highlight"><span class="check">✓ Single-slot magic link</span></td>
+              <td><span class="cross">✗ Full request invite</span></td>
+              <td><span class="cross">✗ No</span></td>
+              <td><span class="cross">✗ No</span></td>
+            </tr>
+            <tr>
+              <td><strong>Auto-Rename &amp; Drive Sync</strong></td>
+              <td class="col-highlight"><span class="check">✓ Strict <code class="mono">drive.file</code></span><br /><span style="font-size:12px; color:var(--ink-muted);">Deterministic naming</span></td>
+              <td><span class="check">✓ Drive / OneDrive</span></td>
+              <td><span class="check">✓ Google Drive</span></td>
+              <td><span class="partial">Manual folders</span></td>
+            </tr>
+            <tr>
+              <td><strong>Best Fit</strong></td>
+              <td class="col-highlight"><strong>2–15 person Shopify &amp; Webflow agencies</strong></td>
+              <td>Accounting firms &amp; complex compliance intake</td>
+              <td>Simple ad-hoc file requests + OCR</td>
+              <td>Solo freelancers on $0 budget</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="section-subtle">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Simple Agency Pricing</div>
+        <h2>Lock $19/mo for Life During Our 7-Day Founding Validation</h2>
+        <p class="section-sub">
+          We're onboarding 10 founding Shopify &amp; Webflow agencies before shipping v1. 100% refundable if we don't save you at least 3 hours per client launch.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <div class="ribbon">FOUNDING 10 AGENCIES</div>
+          <div>
+            <h3 style="font-size:20px;">Starter — Early Bird Lock</h3>
+            <div class="price-num">
+              <span class="strike">$29</span>$19<span>/mo forever</span>
+            </div>
+            <p style="font-size:13px; color:var(--ink-muted);">
+              Everything a 2–8 person Shopify or Webflow studio needs to replace messy Drive folders.
+            </p>
+            <ul class="feat-list">
+              <li><strong>10 active client portals</strong> (unlimited archived)</li>
+              <li><strong>Custom domain white-label</strong> (<code class="mono">assets.youragency.com</code>)</li>
+              <li>Soft Pre-Flight for Images, Logos &amp; Shopify CSVs</li>
+              <li>1-click no-login Designer / Supplier delegate links</li>
+              <li>Missing-item automatic email reminders</li>
+              <li>Auto-rename sync to Google Drive (<code class="mono">drive.file</code>)</li>
+              <li>Up to 250MB per asset (fast, zero video bloat)</li>
+            </ul>
+          </div>
+          <button class="btn btn-primary btn-lg" style="width:100%;" onclick="openReserveModal('Starter Early Bird ($19/mo)')">
+            Reserve $19/mo Founding Spot →
+          </button>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3 style="font-size:20px;">Agency</h3>
+            <div class="price-num">$59<span>/mo</span></div>
+            <p style="font-size:13px; color:var(--ink-muted);">
+              For 8–15 person agencies running parallel store builds and migrations every month.
+            </p>
+            <ul class="feat-list">
+              <li><strong>40 active client portals</strong></li>
+              <li>Custom domain + custom sender email (DKIM/SPF)</li>
+              <li>Multi-seat team inbox &amp; Slack/Webhook alerts</li>
+              <li>Reusable Shopify &amp; Webflow onboarding templates</li>
+              <li>Configurable Soft Warning vs Strict Mode per slot</li>
+              <li>Up to 500MB per asset</li>
+              <li>Priority founder onboarding migration</li>
+            </ul>
+          </div>
+          <button class="btn btn-secondary btn-lg" style="width:100%;" onclick="openReserveModal('Agency Early Access ($59/mo)')">
+            Request Agency Early Access
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="brand-mark" style="width:24px; height:24px; font-size:11px;">SG</span>
+        <span><strong>SpecGate</strong> · Client Asset Pre-Flight for Shopify &amp; Webflow Agencies</span>
+      </div>
+      <div>
+        Validation Build · Zero-Backend Demo · Questions? Reply to our outreach email or test the live checker above.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Early Bird Reservation Modal -->
+  <div class="modal-backdrop" id="reserveModal" onclick="if(event.target===this) closeReserveModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeReserveModal()" aria-label="Close">×</button>
+      <div class="eyebrow" style="margin-bottom:4px;">Founding Agency Pre-Order</div>
+      <h3 style="font-size:21px; letter-spacing:-0.02em;" id="modalPlanTitle">Starter Early Bird ($19/mo)</h3>
+      <p style="font-size:13px; color:var(--ink-secondary); margin-top:6px;">
+        Lock $19/mo forever (regularly $29/mo). We'll also convert your current Shopify or Webflow onboarding checklist into a live white-label portal for free.
+      </p>
+
+      <form id="reserveForm" onsubmit="handleReserveSubmit(event)">
+        <div class="form-group">
+          <label for="founderEmail">Work Email</label>
+          <input type="email" id="founderEmail" required placeholder="founder@youragency.com" />
+        </div>
+        <div class="form-group">
+          <label for="agencyUrl">Agency Website</label>
+          <input type="url" id="agencyUrl" required placeholder="https://youragency.com" />
+        </div>
+        <div class="form-group">
+          <label for="currentTool">How do you collect client assets today?</label>
+          <select id="currentTool">
+            <option value="google_drive">Google Drive / Dropbox folders</option>
+            <option value="content_snare">Content Snare</option>
+            <option value="filedrop">FileDrop / File Request Pro</option>
+            <option value="notion_clickup">Notion / ClickUp / Tally</option>
+            <option value="email_slack">Email / Slack / WhatsApp chaos</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%; margin-top:18px;">
+          Continue to $19/mo Early Bird Lock →
+        </button>
+        <p class="form-note">
+          100% refundable anytime before v1 launch. Zero lock-in.
+        </p>
+      </form>
+
+      <div id="reserveSuccess" style="display:none; margin-top:16px; padding:14px; border-radius:10px; background:var(--emerald-soft); border:1px solid var(--emerald-border); font-size:13px; color:var(--ink);">
+        <strong style="color:var(--emerald); display:block; margin-bottom:4px;">✓ Spot Reserved (Validation Placeholder Active)</strong>
+        <span id="reserveSummary"></span>
+        <div style="margin-top:10px; font-size:12px; color:var(--ink-secondary);">
+          <em>Operator note: Set <code class="mono">STRIPE_CHECKOUT_URL</code> in <code class="mono">index.html</code> to redirect directly to your live Stripe $19/mo Payment Link.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // OPERATOR CONFIG: Replace with your live Stripe Payment Link when ready
+    // Example: const STRIPE_CHECKOUT_URL = "https://buy.stripe.com/your_link";
+    // =========================================================================
+    const STRIPE_CHECKOUT_URL = "";
+
+    let currentSlot = "hero";
+    let preflightMode = "soft"; // "soft" | "strict"
+    const slotState = {
+      hero: "pending",
+      csv: "pending",
+      logo: "pass"
+    };
+
+    const SLOTS = {
+      hero: {
+        title: "1. Homepage Hero Banner",
+        tags: ["Min Width: 1600px", "Landscape (1.3:1 – 2.2:1)", "Max Size: 10 MB", "JPG / PNG / WebP"],
+        dropTitle: "Drop any local image here (or any CSV to auto-switch slot)",
+        dropDesc: "Real browser inspection of pixel dimensions, aspect ratio, and file size."
+      },
+      csv: {
+        title: "2. Shopify Product Import CSV",
+        tags: ["Required: Handle", "Required: Title", "Required: Variant Price", "UTF-8 CSV"],
+        dropTitle: "Drop any local .csv file here to validate Shopify columns",
+        dropDesc: "Reads your CSV header in-browser and flags missing required Shopify columns."
+      },
+      logo: {
+        title: "3. Brand Logo Pack",
+        tags: ["SVG or Transparent PNG", "Min Width: 800px", "Max Size: 10 MB"],
+        dropTitle: "Drop a PNG/SVG logo to test vector & resolution checks",
+        dropDesc: "Flags low-res raster screenshots and offers a 1-click handoff link for the client's designer."
+      }
+    };
+
+    function setMode(mode) {
+      preflightMode = mode;
+      document.getElementById("modeSoftBtn").classList.toggle("active", mode === "soft");
+      document.getElementById("modeStrictBtn").classList.toggle("active", mode === "strict");
+      // Hide previous result to encourage re-test under new policy
+      document.getElementById("resultCard").classList.remove("show");
+    }
+
+    function selectSlot(slotKey) {
+      currentSlot = slotKey;
+      ["hero", "csv", "logo"].forEach(k => {
+        document.getElementById("slot-" + k).classList.toggle("active", k === slotKey);
+      });
+      const cfg = SLOTS[slotKey];
+      document.getElementById("slotTitle").textContent = cfg.title;
+      document.getElementById("slotTags").innerHTML = cfg.tags.map(t => `<span class="spec-tag">${t}</span>`).join("");
+      document.getElementById("dropTitle").textContent = cfg.dropTitle;
+      document.getElementById("dropDesc").textContent = cfg.dropDesc;
+      document.getElementById("resultCard").classList.remove("show");
+      document.getElementById("delegateBox").classList.remove("show");
+    }
+
+    function updateSlotBadge(slotKey, status, label) {
+      slotState[slotKey] = status;
+      const el = document.getElementById("badge-" + slotKey);
+      el.className = "badge " + (
+        status === "pass" ? "badge-pass" :
+        status === "warn" ? "badge-warn" :
+        status === "delegated" ? "badge-delegated" : "badge-pending"
+      );
+      el.textContent = label;
+    }
+
+    // Drag & Drop Wiring
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+
+    ["dragenter", "dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+    ["dragleave", "drop"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+    dropzone.addEventListener("drop", e => {
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) inspectRealFile(file);
+    });
+    fileInput.addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (file) inspectRealFile(file);
+      fileInput.value = "";
+    });
+
+    function inspectRealFile(file) {
+      const nameLower = file.name.toLowerCase();
+      if (nameLower.endsWith(".csv") || file.type === "text/csv") {
+        if (currentSlot !== "csv") selectSlot("csv");
+        const reader = new FileReader();
+        reader.onload = () => inspectCsvText(file.name, file.size, String(reader.result || ""));
+        reader.readAsText(file);
+      } else if (file.type.startsWith("image/") || /\.(png|jpe?g|webp|svg|gif)$/i.test(nameLower)) {
+        if (currentSlot === "csv") selectSlot("hero");
+        const isSvg = nameLower.endsWith(".svg") || file.type === "image/svg+xml";
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth || (isSvg ? 2000 : 0);
+          const h = img.naturalHeight || (isSvg ? 1000 : 0);
+          URL.revokeObjectURL(url);
+          evaluateImage({
+            name: file.name,
+            sizeBytes: file.size,
+            width: w,
+            height: h,
+            isSvg,
+            mime: file.type || "image"
+          });
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          evaluateImage({
+            name: file.name,
+            sizeBytes: file.size,
+            width: 0,
+            height: 0,
+            isSvg,
+            mime: file.type || "unknown"
+          });
+        };
+        img.src = url;
+      } else {
+        renderResult({
+          status: "warn",
+          title: "Unexpected file type for this slot",
+          fileLabel: `${file.name} (${formatBytes(file.size)})`,
+          metrics: [
+            { label: "File Type", value: file.type || "Unknown", ok: false },
+            { label: "Size", value: formatBytes(file.size), ok: file.size <= 10 * 1024 * 1024 }
+          ],
+          issues: [{
+            title: "Unsupported format for web hero / Shopify CSV",
+            fix: "Please drop a JPG, PNG, WebP, SVG image or a Shopify .csv export — or forward this slot to your designer."
+          }],
+          renameTo: `01_Unverified_${sanitizeName(file.name)}`
+        });
+      }
+    }
+
+    function evaluateImage({ name, sizeBytes, width, height, isSvg }) {
+      const issues = [];
+      const maxBytes = 10 * 1024 * 1024;
+      const minW = currentSlot === "logo" ? 800 : 1600;
+      const ratio = height > 0 ? +(width / height).toFixed(2) : 0;
+
+      if (!isSvg && width < minW) {
+        issues.push({
+          title: `Resolution too low (${width}×${height}px — recommended ≥ ${minW}px wide)`,
+          fix: currentSlot === "logo"
+            ? "Small raster logos look pixelated in headers & checkout. Ask your designer for the original SVG or a high-res transparent PNG."
+            : "This image will look blurry on Retina desktop screens. Upload the original camera/photographer export, or send the magic link below to your designer."
+        });
+      }
+      if (currentSlot === "hero" && !isSvg && ratio > 0 && (ratio < 1.3 || ratio > 2.2)) {
+        issues.push({
+          title: `Aspect ratio mismatch (${ratio}:1 — hero banners work best between 1.3:1 and 2.2:1)`,
+          fix: "Portrait or square images get heavily cropped in desktop hero sections. A landscape 16:9 or 3:2 photo avoids cutting off heads or products."
+        });
+      }
+      if (sizeBytes > maxBytes) {
+        issues.push({
+          title: `Large file size (${formatBytes(sizeBytes)} — recommended ≤ 10 MB)`,
+          fix: "Huge uncompressed exports slow down onboarding & Shopify CDN processing. Export as JPG/WebP at 85% quality or submit anyway for our team to compress."
+        });
+      }
+
+      const ext = (name.split(".").pop() || "jpg").toLowerCase();
+      const prefix = currentSlot === "logo" ? "03_Brand-Logo" : "01_Hero-Banner";
+      const dimTag = isSvg ? "Vector-SVG" : `${width}x${height}`;
+      const renameTo = `${prefix}_${dimTag}_AcmeStore.${ext}`;
+
+      renderResult({
+        status: issues.length === 0 ? "pass" : "warn",
+        title: issues.length === 0
+          ? "Pre-Flight Passed — Ready for Shopify / Webflow"
+          : (preflightMode === "soft"
+            ? "Soft Pre-Flight Warning — You can still submit or forward to your designer"
+            : "Strict Mode Blocked — File does not meet agency specs"),
+        fileLabel: `${name} · ${formatBytes(sizeBytes)}`,
+        metrics: [
+          { label: "Dimensions", value: isSvg ? "Vector (SVG)" : `${width} × ${height}px`, ok: isSvg || width >= minW },
+          { label: "Aspect Ratio", value: isSvg ? "Scalable" : `${ratio}:1`, ok: isSvg || currentSlot !== "hero" || (ratio >= 1.3 && ratio <= 2.2) },
+          { label: "File Size", value: formatBytes(sizeBytes), ok: sizeBytes <= maxBytes },
+          { label: "Policy", value: preflightMode === "soft" ? "Soft Pre-Flight" : "Strict Block", ok: true }
+        ],
+        issues,
+        renameTo
+      });
+    }
+
+    function inspectCsvText(name, sizeBytes, text) {
+      const clean = text.replace(/^\uFEFF/, "").trim();
+      const lines = clean.split(/\r?\n/).filter(l => l.trim().length > 0);
+      const headerLine = lines[0] || "";
+      const headers = parseCsvRow(headerLine).map(h => h.trim());
+      const headerLower = headers.map(h => h.toLowerCase());
+
+      const required = ["Handle", "Title", "Variant Price"];
+      const missing = required.filter(col => !headerLower.includes(col.toLowerCase()));
+      const rowCount = Math.max(0, lines.length - 1);
+
+      const issues = [];
+      if (missing.length > 0) {
+        issues.push({
+          title: `Missing required Shopify CSV columns: ${missing.join(", ")}`,
+          fix: `Shopify's importer will reject this file without ${missing.join(", ")}. Re-export from your inventory sheet with those headers, or forward this slot to your ops manager / supplier.`
+        });
+      }
+      if (rowCount === 0) {
+        issues.push({
+          title: "CSV has headers but 0 product rows",
+          fix: "Check that you exported the populated product tab rather than an empty template."
+        });
+      }
+
+      renderResult({
+        status: issues.length === 0 ? "pass" : "warn",
+        title: issues.length === 0
+          ? `Shopify CSV Validated — ${rowCount} products ready for import`
+          : (preflightMode === "soft"
+            ? "Soft Pre-Flight Warning — Shopify CSV needs column fixes"
+            : "Strict Mode Blocked — Required Shopify columns missing"),
+        fileLabel: `${name} · ${formatBytes(sizeBytes)}`,
+        metrics: [
+          { label: "Columns Found", value: `${headers.length} cols`, ok: headers.length >= 3 },
+          { label: "Product Rows", value: `${rowCount} rows`, ok: rowCount > 0 },
+          { label: "Required Check", value: missing.length === 0 ? "3 / 3 Present" : `Missing ${missing.length}`, ok: missing.length === 0 },
+          { label: "Encoding", value: "UTF-8 CSV", ok: true }
+        ],
+        issues,
+        renameTo: `02_Shopify-Products_${rowCount}SKUs_AcmeStore.csv`
+      });
+    }
+
+    function parseCsvRow(row) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < row.length; i++) {
+        const ch = row[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          result.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur);
+      return result;
+    }
+
+    function renderResult({ status, title, fileLabel, metrics, issues, renameTo }) {
+      const card = document.getElementById("resultCard");
+      const isHardBlock = status === "warn" && preflightMode === "strict";
+      card.className = "result-card show " + (status === "pass" ? "pass" : isHardBlock ? "hard-block" : "warn");
+
+      document.getElementById("resultTitle").textContent = title;
+      document.getElementById("resultFile").textContent = fileLabel;
+
+      const badge = document.getElementById("resultBadge");
+      if (status === "pass") {
+        badge.className = "badge badge-pass";
+        badge.textContent = "✓ Spec Passed";
+        updateSlotBadge(currentSlot, "pass", "Approved");
+      } else if (isHardBlock) {
+        badge.className = "badge";
+        badge.style.background = "#ffe4e6";
+        badge.style.color = "#be123c";
+        badge.textContent = "✕ Blocked (Strict)";
+      } else {
+        badge.className = "badge badge-warn";
+        badge.textContent = "⚠ Soft Warning";
+      }
+
+      document.getElementById("metricsGrid").innerHTML = metrics.map(m => `
+        <div class="metric-box">
+          <div class="metric-label">${m.label}</div>
+          <div class="metric-val ${m.ok ? "ok" : "bad"}">${m.value}</div>
+        </div>
+      `).join("");
+
+      const issueEl = document.getElementById("issueList");
+      if (issues.length > 0) {
+        issueEl.style.display = "flex";
+        issueEl.innerHTML = issues.map(it => `
+          <li>
+            <strong>⚠ ${it.title}</strong>
+            <span>${it.fix}</span>
+          </li>
+        `).join("");
+      } else {
+        issueEl.style.display = "none";
+        issueEl.innerHTML = "";
+      }
+
+      document.getElementById("renameValue").textContent = renameTo;
+      document.getElementById("delegateBox").classList.remove("show");
+
+      const actionRow = document.getElementById("actionRow");
+      if (status === "pass") {
+        actionRow.innerHTML = `
+          <button class="btn btn-emerald btn-sm" onclick="confirmPassUpload()">✓ Submitted &amp; Synced to Drive</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('fileInput').click()">Upload Different File</button>
+        `;
+      } else if (isHardBlock) {
+        actionRow.innerHTML = `
+          <button class="btn btn-dark btn-sm" onclick="document.getElementById('fileInput').click()">Upload Compliant File</button>
+          <button class="btn btn-secondary btn-sm" onclick="showDelegateLink()">Forward to Designer (No-Login Link)</button>
+          <button class="btn btn-secondary btn-sm" onclick="setMode('soft')">Switch back to Soft Pre-Flight</button>
+        `;
+      } else {
+        actionRow.innerHTML = `
+          <button class="btn btn-amber btn-sm" onclick="submitFlagged()">Submit Anyway (Flag for Agency Review)</button>
+          <button class="btn btn-primary btn-sm" onclick="showDelegateLink()">Forward to Designer (No-Login Link)</button>
+          <button class="btn btn-secondary btn-sm" onclick="document.getElementById('fileInput').click()">Replace File</button>
+        `;
+      }
+    }
+
+    function submitFlagged() {
+      updateSlotBadge(currentSlot, "warn", "Flagged");
+      document.getElementById("resultTitle").textContent = "Submitted with 'Needs Review' Flag — Agency PM Notified";
+      document.getElementById("actionRow").innerHTML = `
+        <span style="font-size:13px; font-weight:600; color:var(--amber);">✓ Saved so you don't have to email it. Your agency sees the exact spec flag automatically.</span>
+      `;
+    }
+
+    function confirmPassUpload() {
+      updateSlotBadge(currentSlot, "pass", "Approved");
+    }
+
+    function showDelegateLink() {
+      const token = Math.random().toString(36).slice(2, 8);
+      const link = `https://assets.youragency.com/acme/${currentSlot}-${token}?delegate=designer`;
+      document.getElementById("delegateLinkInput").value = link;
+      document.getElementById("delegateBox").classList.add("show");
+      document.getElementById("copyDelegateBtn").textContent = "Copy Link";
+      updateSlotBadge(currentSlot, "delegated", "Delegated");
+    }
+
+    function copyDelegateLink() {
+      const input = document.getElementById("delegateLinkInput");
+      input.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).catch(() => {});
+      }
+      document.getElementById("copyDelegateBtn").textContent = "✓ Copied!";
+      document.getElementById("delegateCopyNote").textContent =
+        `Ready to paste: "Hey — could you drop the original ${SLOTS[currentSlot].title} file here? No login needed: ${input.value}"`;
+    }
+
+    function runSample(type) {
+      if (type === "lowres_img") {
+        selectSlot("hero");
+        evaluateImage({
+          name: "Screenshot_2026-12-20_hero.png",
+          sizeBytes: 342000,
+          width: 640,
+          height: 480,
+          isSvg: false
+        });
+      } else if (type === "good_img") {
+        selectSlot("hero");
+        evaluateImage({
+          name: "autumn-lookbook-hero-final.jpg",
+          sizeBytes: 2450000,
+          width: 2400,
+          height: 1500,
+          isSvg: false
+        });
+      } else if (type === "bad_csv") {
+        selectSlot("csv");
+        const sampleBad = "Product Name,SKU,Cost,Notes\nCeramic Mug,MUG-01,8.50,White matte\nLinen Tote,TOTE-02,12.00,Natural";
+        inspectCsvText("client_products_export.csv", sampleBad.length, sampleBad);
+      } else if (type === "good_csv") {
+        selectSlot("csv");
+        const sampleGood = "Handle,Title,Body (HTML),Vendor,Variant SKU,Variant Price,Image Src\nceramic-mug,Ceramic Pour-Over Mug,<p>Handcrafted matte mug</p>,Acme,MUG-01,28.00,https://cdn.example.com/mug.jpg\nlinen-tote,Everyday Linen Tote,<p>Heavyweight Belgian linen</p>,Acme,TOTE-02,42.00,https://cdn.example.com/tote.jpg";
+        inspectCsvText("shopify_products_ready.csv", sampleGood.length, sampleGood);
+      }
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function sanitizeName(name) {
+      return name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 48);
+    }
+
+    // Modal Logic
+    function openReserveModal(planLabel) {
+      document.getElementById("modalPlanTitle").textContent = planLabel;
+      document.getElementById("reserveSuccess").style.display = "none";
+      document.getElementById("reserveForm").style.display = "block";
+      document.getElementById("reserveModal").classList.add("open");
+    }
+
+    function closeReserveModal() {
+      document.getElementById("reserveModal").classList.remove("open");
+    }
+
+    function handleReserveSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("founderEmail").value.trim();
+      const url = document.getElementById("agencyUrl").value.trim();
+      const tool = document.getElementById("currentTool").value;
+
+      if (STRIPE_CHECKOUT_URL) {
+        const sep = STRIPE_CHECKOUT_URL.includes("?") ? "&" : "?";
+        window.location.href = `${STRIPE_CHECKOUT_URL}${sep}prefilled_email=${encodeURIComponent(email)}`;
+        return;
+      }
+
+      document.getElementById("reserveForm").style.display = "none";
+      document.getElementById("reserveSummary").textContent =
+        `Captured ${email} (${url}, currently using ${tool}). Your $19/mo founding lock-in request is recorded locally for this zero-backend validation demo.`;
+      document.getElementById("reserveSuccess").style.display = "block";
+    }
+  </script>
+</body>
+</html>
